@@ -769,6 +769,7 @@ static const char *modelledExternals[] = {
   "klee_get_value_i32",
   "klee_get_value_i64",
   "klee_get_obj_size",
+  "klee_is_seeding",
   "klee_is_symbolic",
   "klee_make_symbolic",
   "klee_mark_global",

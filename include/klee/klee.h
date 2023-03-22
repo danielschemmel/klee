@@ -158,6 +158,9 @@ extern "C" {
 
   /* Get errno value of the current state */
   int klee_get_errno(void);
+
+  /* Returns non-zero if KLEE is currently running in seeding mode */
+  int klee_is_seeding(void);
 #ifdef __cplusplus
 }
 #endif

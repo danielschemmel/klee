@@ -581,6 +581,8 @@ public:
 
   MergingSearcher *getMergingSearcher() const { return mergingSearcher; };
   void setMergingSearcher(MergingSearcher *ms) { mergingSearcher = ms; };
+
+  bool is_seeding() const { return !seedMap.empty(); }
 };
 
 } // namespace klee

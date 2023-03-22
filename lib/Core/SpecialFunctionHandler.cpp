@@ -108,6 +108,7 @@ static constexpr std::array handlerInfo = {
   add("__error", handleErrnoLocation, true),
 #endif
   add("klee_is_symbolic", handleIsSymbolic, true),
+  add("klee_is_seeding", handleIsSeeding, true),
   add("klee_make_symbolic", handleMakeSymbolic, false),
   add("klee_mark_global", handleMarkGlobal, false),
   add("klee_open_merge", handleOpenMerge, false),
@@ -497,6 +498,17 @@ void SpecialFunctionHandler::handleIsSymbolic(ExecutionState &state,
   executor.bindLocal(target, state, 
                      ConstantExpr::create(!isa<ConstantExpr>(arguments[0]),
                                           Expr::Int32));
+}
+
+void SpecialFunctionHandler::handleIsSeeding(
+    ExecutionState &state, KInstruction *target,
+    std::vector<ref<Expr>> &arguments) {
+  assert(arguments.size() == 0 &&
+         "invalid number of arguments to klee_is_seeding");
+
+  executor.bindLocal(
+      target, state,
+      ConstantExpr::create(executor.is_seeding(), Expr::Int32));
 }
 
 void SpecialFunctionHandler::handlePreferCex(ExecutionState &state,
